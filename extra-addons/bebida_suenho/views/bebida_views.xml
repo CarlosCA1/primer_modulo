@@ -1,0 +1,46 @@
+<odoo>
+    <data>
+        <!-- Vista lista -->
+        <record id="view_bebida_suenho_list" model="ir.ui.view">
+            <field name="name">bebida.suenho.list</field>
+            <field name="model">bebida.suenho</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="alumno"/>
+                    <field name="nivel_suenho"/>
+                    <field name="bebida_recomendada"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Vista formulario -->
+        <record id="view_bebida_suenho_form" model="ir.ui.view">
+            <field name="name">bebida.suenho.form</field>
+            <field name="model">bebida.suenho</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="alumno"/>
+                            <field name="nivel_suenho"/>
+                            <field name="bebida_recomendada" readonly="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Acción -->
+        <record id="action_bebida_suenho" model="ir.actions.act_window">
+            <field name="name">Recomendación de Bebida</field>
+            <field name="res_model">bebida.suenho</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- Menú -->
+        <menuitem id="menu_bebida_root" name="Bebida Sueño"/>
+        <menuitem id="menu_bebida_suenho" name="Recomendaciones"
+                  parent="menu_bebida_root"
+                  action="action_bebida_suenho"/>
+    </data>
+</odoo>
